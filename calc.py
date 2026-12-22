@@ -1,6 +1,6 @@
 def add(a: float, b: float) -> float:
-    """回傳 a + b（故意寫錯成減法）"""
-    return a - b
+    """回傳 a + b"""
+    return a + b
 
 
 def bmi(weight_kg: float, height_m: float) -> float:
