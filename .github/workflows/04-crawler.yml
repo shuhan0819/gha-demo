@@ -1,0 +1,26 @@
+name: 04 Daily Crawler
+on:
+  schedule:
+    - cron: "53 14 * * *"
+      timezone: "Asia/Taipei"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python crawler.py
+        env:
+          API_TOKEN: ${{ secrets.API_TOKEN }}
+      - name: 把資料 commit 回 repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --staged --quiet || git commit -m "data: daily crawl"
+          git push
