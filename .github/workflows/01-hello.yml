@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 打招呼
-        run: echo "Hello, GitHub Actions!"
+        run: echo "Hello, ShuHan!"
       - name: 看看環境
         run: |
           echo "觸發事件：${{ github.event_name }}"
